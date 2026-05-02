@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>(っˊ⸝⸝>ㅅ<)ω<ˋ⸝⸝)♡</title>
+    <meta name="apple-mobile-web-app-title" content="(っˊ⸝⸝>ㅅ<)ω<ˋ⸝⸝)♡"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <meta name="format-detection" content="telephone=no, email=no, date=no, address=no"> <meta name="theme-color" content="#f2f2f7">
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg">
+    <link rel="apple-touch-icon" sizes="167x167" href="https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="setting.css">
+
+    <style>
+        .delete-confirm-overlay,
+        .ios-action-sheet-overlay,
+        .story-modal-overlay,
+        .ios-notification,
+        .ios-alert-overlay,
+        #kr-global-prompt,
+        #kr-global-alert,
+        #ios-request-dialog {
+            z-index: 999999 !important;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="phone-screen" id="phoneScreen">
+<div id="global-wallpaper-bg" class="phone-wallpaper-bg"></div>
+<div class="add-widget-btn" id="add-widget-btn" onclick="openWidgetPanel()">编辑</div>
+<div class="done-edit-btn" id="done-edit-btn" onclick="exitEditMode()">完成</div>
+
+    <div class="status-bar" id="global_status_bar">
+        <div class="status-left">
+            <div class="time" id="clock">17:49</div>
+            <div class="status-star edit-text">★</div>
+        </div>
+        <div class="right-icons">
+            <img src="https://i.postimg.cc/T2CcDqps/wu-biao-ti110-20251213091108.png" class="status-icon icon-signal">
+            <img src="https://i.postimg.cc/2j2xZF1N/wu-biao-ti110-20251213091126.png" class="status-icon icon-wifi">
+            <img src="https://i.postimg.cc/RhsQx9kt/wu-biao-ti110-20251213091141.png" class="status-icon icon-battery">
+        </div>
+    </div>
+
+<div class="desktop-wrapper" id="desktop-wrapper" onscroll="updateDesktopDots(this)">
+    </div>
+
+    <div class="desktop-footer-controls">
+        <div class="search-pill">
+            <svg viewBox="0 0 24 24" width="12" height="12" stroke="#666" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            搜索
+        </div>
+        <div class="desktop-pagination" id="desktop-pagination">
+            <div class="d-dot active"></div>
+            <div class="d-dot"></div>
+        </div>
+    </div>
+
+    <div class="dock" id="dockGrid">
+
+<div class="dock" id="dockGrid">
+    </div>
+
+</div>
+<div class="app-window" id="app-window-wechat" style="display: none; background: #fff;">
+    
+    <div class="wx-page active" id="wx-tab-chats" style="background: #fff;">
+        <div class="img2-header">
+<div class="wx-envelope-btn" onclick="ChatModule.openMailbox()" style="cursor: pointer; padding: 10px;">
+    <svg viewBox="0 0 24 24" width="22" height="22" stroke="#333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+    </svg>
+</div>
+            <div class="img2-title">微信</div>
+<div class="img2-icon-btn" onclick="ChatModule.openNewChatModal()">⊕</div>
+        </div>
+        <div class="img2-search-container">
+            <div class="img2-search-bar">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="#999" stroke-width="2.5" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                搜寻
+            </div>
+        </div>
+        <div class="img2-quote-bar">
+            <div class="img2-cube">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="#777" stroke-width="1.5" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <span class="edit-text">爱是道 最深奥 的问题</span>
+        </div>
+        <div class="wx-scroll-area" id="ins-chat-list">
+            <div class="ins-empty-state" id="chat-empty-state">
+                <div class="empty-icon">(｡ì _ í｡)</div>
+                <p>暂无消息，去通讯录添加吧~</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="wx-page" id="wx-tab-contacts" style="background: #fff;">
+        <div class="img2-header">
+            <div class="img2-icon-btn"></div>
+            <div class="img2-title">通讯录</div>
+            <div class="img2-icon-btn" onclick="ChatModule.handleCreateNew()">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#111" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+        </div>
+        
+        <div class="img2-search-container" style="border-bottom: 1px solid #f9f9f9; padding-bottom: 15px;">
+            <div class="img2-search-bar" style="background: #f7f7f9;">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="#999" stroke-width="2.5" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                查找联系人
+            </div>
+        </div>
+
+        <div class="wx-contact-tabs-wrapper">
+            <div class="wx-contact-tabs" id="contact-tabs">
+                <div class="wxc-tab active" onclick="ChatModule.switchContactTab('char', this)">char</div>
+                <div class="wxc-tab" onclick="ChatModule.switchContactTab('user', this)">★ ME</div>
+                <div class="wxc-tab" onclick="ChatModule.switchContactTab('group', this)">^^</div>
+                <div class="wxc-tab" onclick="ChatModule.switchContactTab('service', this)">Service</div>
+                <div class="wxc-tab" onclick="ChatModule.switchContactTab('heart', this)">♥</div>
+            </div>
+        </div>
+
+        <div class="wx-scroll-area" id="ins-contact-list" style="padding-top: 10px;">
+            <div class="ins-empty-state" id="contact-empty-state">
+                <div class="empty-icon">🫂</div>
+                <p>点击右上角添加新联系人</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="wx-page" id="wx-tab-moments" style="background: #fff;">
+        <div class="ins-empty-state"><p>发现页施工中...</p></div>
+    </div>
+    <div class="wx-page" id="wx-tab-me" style="background: #fafafa; overflow-y: auto; padding-bottom: 120px;">
+        <div class="me-ins-header">
+            <div class="me-banner upload-img" style="background-image: url('https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg');"></div>
+            <div class="me-top-actions">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#fff" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <div class="me-avatar-wrap">
+                <div class="me-avatar upload-img" id="me-tab-avatar" style="background-image: url('https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg');"></div>
+                <div class="me-cam-icon">📷</div>
+            </div>
+        </div>
+        
+        <div class="me-ins-info">
+            <div class="me-name">@荒井泪</div>
+            <div class="me-sign">哽咽的情书折断在返潮的夏季</div>
+            <div class="me-tags">
+                <span class="me-tag-pill"><span class="label">关于我</span> 纯爱 | 小狗控 | 风象星座</span>
+                <span class="me-tag-pill"><span class="label">喜恶</span> 喜欢有礼貌的宝宝</span>
+            </div>
+        </div>
+
+        <div class="me-ins-cards">
+            <div class="me-card">
+                <div class="me-card-title">About Me <div class="me-title-hl"></div></div>
+                <div class="me-card-content">
+                    你好 现在你接收到的是来自 月亮岛原住小猫的一封信<br>
+                    —— ⁺★♡ 月島の先住子猫です⁺◟ ☁<br><br>
+                    今年的桂花酿的香味很浓郁喵——<br>
+                    ✄ OSMANTHUS BLOSSOM ✧
+                </div>
+            </div>
+            
+            <div class="me-card">
+                <div class="me-card-title">My Attributes <div class="me-title-hl"></div></div>
+                <div class="me-card-list">
+                    <div class="me-list-item"><span>+</span> ＞人＜可惡 宅也是罪嗎!! ✧.</div>
+                    <div class="me-list-item"><span>+</span> 系在眼泪上的吻</div>
+                    <div class="me-list-item"><span>+</span> Sinking Archives</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ins-profile-modal" id="ins-profile-modal">
+        <div class="ins-modal-close" onclick="ChatModule.closeProfileModal()"></div>
+        <div class="ins-profile-card">
+            <div class="ip-top-bar">
+                <div class="ip-pill">
+                    <span class="star-icon">✿</span>
+                    <span id="ip-modal-title" style="margin-right: 15px;">NEW CHAT</span>
+                </div>
+                <div class="ip-year-dropdown">
+                    2026
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" stroke="#999" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+            </div>
+
+            <div class="ip-user-row">
+                <div class="ip-avatar-wrap">
+                    <div class="ip-mark">마</div>
+                    <div class="ip-avatar upload-img" id="ip-input-avatar" style="background-image: url('https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg');"></div>
+                </div>
+                <div class="ip-user-info">
+                    <div class="ip-name-row">
+                        <input type="text" id="ip-input-name" class="ip-name-input" placeholder="输入昵称..." value="秋日">
+                    </div>
+                    <div class="ip-sub">View this profile</div>
+                </div>
+                <div class="ip-action-btn-top" onclick="ChatModule.saveContact()">
+                    ★
+                </div>
+            </div>
+
+            <div class="ip-gray-content">
+                <textarea id="ip-input-bio" class="ip-bio-input" placeholder="写下关于他的一切吧...">在这里写下关于他的一切吧...</textarea>
+
+                <div class="ip-media-section">
+                    <div class="ip-media-header">
+                        <div class="heart-btn">♡</div>
+                        <div class="more-dots" onclick="ChatModule.deleteContact()" style="cursor: pointer;">···</div>
+                    </div>
+                    <div class="price-text" style="margin-bottom: 8px;"><u>Price:</u> 1Pic Together</div>
+                    <div class="ip-media-cover upload-img" id="ip-input-cover"></div>
+                </div>
+
+                <div class="ip-bottom-input-bar">
+                    <span class="deco-kr-char">워</span>
+                    <input type="text" class="deco-bottom-input" placeholder="주고,내가 꽃이라면...." readonly>
+                    <div class="deco-blue-star">
+                        ★
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ip-action-buttons" style="display: none;">
+                <button id="ip-del-btn" class="ip-btn-icon del-icon" onclick="ChatModule.deleteContact()">Del</button>
+            </div>
+        </div>
+    </div>
+    <div class="user-profile-modal" id="user-profile-modal">
+        <div class="user-modal-close" onclick="ChatModule.closeUserModal()"></div>
+        <div class="up-card">
+            <div class="up-card-inner">
+                <div class="up-deco-top">
+                    <span class="kr-text">기억 像漲潮的海、</span>
+                    <span class="kr-icon">✧ DOLLHOUSE ⁺ ‧ ⁺</span>
+                </div>
+                
+                <div class="up-top">
+                    <div class="up-avatar upload-img" id="up-input-avatar">
+                        <div class="up-avatar-badge">📷</div>
+                    </div>
+                    <div class="up-info">
+                        <div class="up-name-row">
+                            <input type="text" id="up-input-name" class="up-name-input" placeholder="ㅎㅇ...">
+                            <span class="up-heart">★</span>
+                        </div>
+                        <div class="up-sub-title">Angel hallucination prescription</div>
+                    </div>
+                </div>
+
+                <div class="up-section">
+                    <div class="up-section-title">
+                        <span>Personal Information</span>
+                        <div class="up-title-line"></div>
+                    </div>
+                    <div class="up-stats-grid">
+                        <div class="up-stat-item"><span class="label">Age.</span><input type="text" id="up-stat-age" placeholder="20"></div>
+                        <div class="up-stat-item"><span class="label">MBTI.</span><input type="text" id="up-stat-mbti" placeholder="ISFP"></div>
+                        <div class="up-stat-item"><span class="label">Birth.</span><input type="text" id="up-stat-birth" placeholder="4.23"></div>
+                        <div class="up-stat-item"><span class="label">Color.</span><input type="text" id="up-stat-color" placeholder="red"></div>
+                        <div class="up-stat-item"><span class="label">Num.</span><input type="text" id="up-stat-num" placeholder="6"></div>
+                    </div>
+                </div>
+
+                <div class="up-section">
+                    <div class="up-section-title">
+                        <span>About Me</span>
+                        <div class="up-title-line"></div>
+                    </div>
+                    <div class="up-bio-wrap">
+                        <div class="up-bio-deco">✄ OSMANTHUS BLOSSOM ✧</div>
+                        <textarea id="up-input-bio" class="up-bio-input" placeholder="人与人需要多少片涟漪才能长流。"></textarea>
+                    </div>
+                </div>
+                
+                <div class="up-decor-bottom">(๑°ㅁ°๑)<span>我對你來說是一顆星嗎？</span></div>
+                
+                <div class="up-actions">
+                    <button class="up-del-btn" id="up-del-btn" onclick="ChatModule.deleteUser()">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+                    </button>
+                    <button class="up-save-btn" onclick="ChatModule.saveUser()">保存面具 ✦</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ <div class="wx-capsule-nav-img3">
+        <div class="wx-nav-item active" onclick="switchWxTabNew('chats', this)">
+            <svg viewBox="0 0 24 24" width="24" height="24" class="nav-icon">
+                <path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.66 1.56 5.02 3.97 6.44l-.62 2.7c-.12.52.46.91.91.63l3.22-1.95c.8.21 1.64.33 2.52.33 5.52 0 10-3.82 10-8.5S17.52 2 12 2z" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span>消息</span>
+        </div>
+        
+        <div class="wx-nav-item" onclick="switchWxTabNew('contacts', this)">
+            <svg viewBox="0 0 24 24" width="25" height="25" class="nav-icon">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span>通讯录</span>
+        </div>
+        
+        <div class="wx-nav-item" onclick="switchWxTabNew('moments', this)">
+            <svg viewBox="0 0 24 24" width="24" height="24" class="nav-icon">
+                <path d="M12 3L4 9v10a2 2 0 002 2h4v-6h4v6h4a2 2 0 002-2V9l-8-6z" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span>发现</span>
+        </div>
+        <div class="wx-nav-item" onclick="switchWxTabNew('me', this)">
+            <svg viewBox="0 0 24 24" width="24" height="24" class="nav-icon">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span>我</span>
+        </div>
+    </div>
+
+    <div class="wx-chat-detail" id="wx-chat-detail">
+        <div class="wxc-header-img2">
+            <div class="wxc-back" onclick="ChatModule.closeChat()">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 18l-6-6 6-6" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="wxc-title-area">
+                <span class="time" id="wxc-header-name">名字</span>
+            </div>
+            <div class="wxc-actions-img2">
+                <div style="position:relative; cursor:pointer;" onclick="ChatModule.openLatestMind()">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="#333" stroke-width="2" fill="none"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </div>
+<svg onclick="ChatModule.openChatSettings()" style="cursor:pointer;" viewBox="0 0 24 24" width="22" height="22" stroke="#333" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+        </div> <div class="wxc-body" id="wxc-message-area">
+        </div>
+           <div class="wxc-bottom" id="wxc-bottom" style="position: relative;">
+            
+            <div class="imsg-floating-menu hidden" id="wxc-floating-menu">
+                <div class="floating-menu-item">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span class="floating-menu-text">照片</span>
+                </div>
+                <div class="floating-menu-item">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    <span class="floating-menu-text">拍摄</span>
+                </div>
+                <div class="floating-menu-item">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><line x1="3" y1="5" x2="21" y2="5"></line><polyline points="7 23 3 19 7 15"></polyline><line x1="21" y1="19" x2="3" y2="19"></line></svg>
+                    <span class="floating-menu-text">转账</span>
+                </div>
+                <div class="floating-menu-item">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span class="floating-menu-text">通话</span>
+                </div>
+                <div class="floating-menu-item">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="floating-menu-text">文件</span>
+                </div>
+                <div class="floating-menu-item" onclick="ChatModule.openMemoryPopup()">
+                    <svg class="floating-menu-icon" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span class="floating-menu-text">设置</span>
+                </div>
+            </div>
+            <div class="imsg-add-btn">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#8e8e93" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(10deg);">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+            </div>
+            <div class="imsg-input-wrap">
+                <textarea class="imsg-input" id="wxc-input" rows="1" placeholder="iMessage · 信息" oninput="ChatModule.checkEmpty()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ChatModule.sendMessage();}"></textarea>
+                
+                <div class="imsg-action-icon" id="imsg-mic" onclick="ChatModule.triggerApiGeneration()">
+                    <img src="https://i.postimg.cc/YqxsjRk9/wu-biao-ti146-20260425120410.png" style="width: 18px; height: 18px; object-fit: contain;">
+                </div>
+
+                <div class="imsg-action-icon send-active" id="imsg-send" onclick="ChatModule.sendMessage()" style="display: none; background: transparent; box-shadow: none;">
+                    <img src="https://i.postimg.cc/VLFV5g1v/wu-biao-ti146-20260425120346.png" style="width: 28px; height: 28px; object-fit: contain;">
+                </div>
+            </div>
+        </div>     
+        <div class="wxc-multi-bottom" id="wxc-multi-bottom" style="display: none;">
+            <svg onclick="ChatModule.deleteSelectedMsgs()" viewBox="0 0 24 24" width="24" height="24" stroke="#007aff" stroke-width="1.5" fill="none" style="cursor:pointer;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="#007aff" stroke-width="1.5" fill="none" style="cursor:pointer;"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
+
+        <div class="wxc-pending-bar" id="wxc-pending-bar" style="display: none;">
+            <div class="wp-btn reject" onclick="ChatModule.handleRequestReply(false)">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </div>
+            <div class="wp-btn accept" onclick="ChatModule.handleRequestReply(true)">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+        </div>
+
+    </div> 
+    <div class="home-bar" onclick="closeAllApps()"></div>
+
+        <div class="story-modal-overlay" id="story-modal">
+        <div class="story-card full-screen-warm">
+            <div class="sc-full-header">
+                <div class="sc-close-btn" onclick="ChatModule.closeNewChatModal()">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="#888" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </div>
+                <div class="sc-title">NEW CHAT ✧</div>
+                <div style="width: 22px;"></div> </div>
+            
+            <div class="sc-scroll-body">
+                <div class="sc-greeting">
+                    <div class="kr-hello">안녕하세요</div>
+                    <div class="kr-sub-hello">开始一段新的故事吧 ☕️</div>
+                </div>
+
+                <div class="sc-form-group">
+                    <div class="sc-label">
+                        <span class="kr-dot"></span> 选择联系人 ( ^ω^ )
+                    </div>
+                    <div class="sc-contact-grid" id="sc-contact-grid"></div>
+                    <select id="sc-char-select" class="sc-select" style="display: none;"></select>
+                </div>
+
+                <div class="sc-form-group">
+                    <div class="sc-label">
+                        <span class="kr-dot"></span> 你的设定 ↖(^ω^)↗
+                    </div>
+                    <div class="sc-contact-grid" id="sc-user-grid"></div>
+                    <select id="sc-user-select" class="sc-select" style="display: none;"></select>
+                </div>
+
+                <div class="sc-form-group flex-grow">
+                    <div class="sc-label">
+                        <span class="kr-dot"></span> 前情提要 / 设定 (Background)
+                    </div>
+                    <div class="sc-textarea-wrap">
+                        <div class="sc-text-deco">✎ Background Story...</div>
+                        <textarea id="sc-context-input" class="sc-textarea" placeholder="在这里写下故事发生的背景、你想让对方怎么开场，或者任何特殊设定..."></textarea>
+                    </div>
+                </div>
+
+                <div class="sc-actions-vertical">
+                    <button class="sc-btn direct" onclick="ChatModule.startChat('direct')">直接聊天</button>
+                    <button class="sc-btn ai-first" onclick="ChatModule.startChat('send_request')">向对方发送申请 ✦</button>
+                    <button class="sc-btn ai-first outline" onclick="ChatModule.startChat('receive_request')">对方向你发送申请 ✧</button>
+                </div>
+            </div>
+        </div>
+ </div>
+   </div>
+<div id="app-window-settings" class="app-window" style="display: none; background: #f2f2f7;">
+    <div class="settings-ui">
+        
+        <div class="settings-header-area">
+            <div class="settings-big-title">设置</div>
+            <div class="settings-search-bar" style="justify-content: space-between;">
+                <div style="display: flex; align-items: center;">
+                    <svg class="s-search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <span class="s-search-placeholder">搜索</span>
+                </div>
+                <svg class="s-mic-icon" style="width: 16px; height: 16px; fill: #8e8e93; opacity: 0.7;" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            </div>
+        </div>
+        
+        <div class="settings-list">
+            <div class="s-group" style="margin-top: 0;">
+                <div class="s-item profile-item">
+                    <div class="s-left">
+                        <div class="profile-avatar upload-img" id="setting_profile_icon" style="background-image: url('https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg');"></div> 
+                        <div class="profile-info">
+                            <div class="profile-name edit-text" id="setting_profile_name">宝宝</div>
+                            <div class="profile-desc">Apple ID、iCloud、媒体与购买项目</div>
+                        </div>
+                    </div>
+                    <span class="s-arrow">›</span>
+                </div>
+            </div>
+
+            <div class="s-group">
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/hPCjh3Vt/IMG-5837.jpg" class="ios-icon-img"><span>飞行模式</span></div>
+                    <label class="ios-switch"><input type="checkbox" id="switch_airplane"><span class="slider"></span></label>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/4N8dnFpN/IMG-5838.jpg" class="ios-icon-img"><span>无线局域网</span></div>
+                    <div class="s-right"><span class="s-status" id="setting_status_wifi">未连接</span><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/L6yXh0j9/IMG-5839.jpg" class="ios-icon-img"><span>蓝牙</span></div>
+                    <div class="s-right"><span class="s-status" id="setting_status_bt">打开</span><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/bN6JdF1q/IMG-5840.jpg" class="ios-icon-img"><span>蜂窝网络</span></div>
+                    <div class="s-right"><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/8Py5snLN/IMG-5841.jpg" class="ios-icon-img"><span>个人热点</span></div>
+                    <div class="s-right"><span class="s-status" id="setting_status_hotspot">关闭</span><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/sDnX105z/IMG-5842.jpg" class="ios-icon-img"><span>电池</span></div>
+                    <div class="s-right"><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/HsSxjPbg/IMG-5843.jpg" class="ios-icon-img"><span>VPN</span></div>
+                    <label class="ios-switch"><input type="checkbox" checked id="switch_vpn"><span class="slider"></span></label>
+                </div>
+            </div>
+
+            <div class="s-group">
+                <div class="s-item" onclick="openSubPage('sub-general')">
+                    <div class="s-left"><img src="https://i.postimg.cc/QMfzw85f/wu-biao-ti115-20260101181147.png" class="ios-icon-img"><span>通用</span></div>
+                    <span class="s-arrow">›</span>
+                </div>
+                <div class="s-item" onclick="openSubPage('sub-wallpaper')">
+                    <div class="s-left"><img src="https://i.postimg.cc/s2j8TQBh/wu-biao-ti115-20260101181458.png" class="ios-icon-img"><span>墙纸</span></div>
+                    <span class="s-arrow">›</span>
+                </div>
+                <div class="s-item" onclick="openSubPage('sub-font')">
+                    <div class="s-left"><img src="https://i.postimg.cc/ZqbgwB9J/wu-biao-ti115-20260101181547.png" class="ios-icon-img"><span>显示与亮度</span></div>
+                    <span class="s-arrow">›</span>
+                </div>
+            </div>
+            
+            <div class="s-group">
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/d0sX5k77/wu-biao-ti115-20260101181425.png" class="ios-icon-img"><span>状态栏</span></div>
+                    <label class="ios-switch"><input type="checkbox" id="switch_statusbar" checked onchange="toggleStatusBar()"><span class="slider"></span></label>
+                </div>
+                <div class="s-item">
+                    <div class="s-left"><img src="https://i.postimg.cc/9fLkKmTR/wu-biao-ti115-20260101181320.png" class="ios-icon-img"><span>底部触控条</span></div>
+                    <label class="ios-switch"><input type="checkbox" id="switch_homebar" checked onchange="toggleHomeBar()"><span class="slider"></span></label>
+                </div>
+            </div>
+            
+            <div style="height: 80px;"></div> </div>
+    </div>
+        <div id="sub-general" class="sub-page">
+        <div class="sub-header">
+            <div class="back-btn" onclick="closeSubPage('sub-general')">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 18l-6-6 6-6" stroke="#007aff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span style="color:#007aff; font-size:17px; margin-left:-4px;">设置</span>
+            </div>
+            <span>通用</span>
+        </div>
+        <div class="sub-content">
+            <div class="s-group" style="margin-top: 15px;">
+                <div class="s-item" onclick="openSubPage('sub-api-config')">
+                    <div class="s-left"><img src="https://i.postimg.cc/W38qvySV/wu-biao-ti115-20260101190744.png" class="ios-icon-img"><span style="margin-left: 12px;">API Settings</span></div>
+                    <div class="s-right"><span class="s-status" id="api_status_text" style="font-size:15px;">未配置</span><span class="s-arrow">›</span></div>
+                </div>
+                <div class="s-item" onclick="alert('世界书施工中~')">
+                    <div class="s-left"><img src="https://i.postimg.cc/jjFks6Qx/wu-biao-ti125-20260211100644.png" class="ios-icon-img"><span style="margin-left: 12px;">世界书</span></div>
+                    <span class="s-arrow">›</span>
+                </div>
+                <div class="s-item" onclick="alert('备份恢复施工中~')">
+                    <div class="s-left"><img src="https://i.postimg.cc/DZ64TN57/wu-biao-ti115-20260101190925.png" class="ios-icon-img"><span style="margin-left: 12px;">备份与恢复</span></div>
+                    <span class="s-arrow">›</span>
+                </div>
+            </div>
+            <div class="s-group">
+                <div class="s-item" onclick="alert('当前已经是最新版本啦！')">
+                    <div class="s-left">
+                        <div style="width: 28px; height: 28px; background: #007AFF; border-radius: 6px; display: flex; justify-content: center; align-items: center;"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+                        <span style="margin-left: 12px;">检查更新</span>
+                    </div>
+                    <span class="s-arrow">›</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="sub-api-config" class="sub-page">
+        <div class="sub-header" style="background: #fff; border-bottom: none;">
+            <div class="back-btn" onclick="closeSubPage('sub-api-config')">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 18l-6-6 6-6" stroke="#c4c4c7" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span style="color:#c4c4c7; font-size:17px; margin-left:-4px;">通用</span>
+            </div>
+            <span style="color: #111; font-weight: 700; font-size: 17px; letter-spacing: 0.5px;">API 配置</span>
+            <div style="position: absolute; right: 16px; color: #007aff; font-size: 16px; font-weight: 600; cursor: pointer;" onclick="saveApiConfig(true)">完成</div>
+        </div>
+        
+        <div class="sub-content" style="padding: 20px 16px; background: #f2f2f7;">
+            
+            <div class="wp-card" style="background: #fff; border-radius: 16px; margin-bottom: 20px;">
+                <div class="wp-card-title" style="display: flex; justify-content: space-between; align-items: center; color: #888;">
+                    <span>PROXY MODEL · 代理节点</span>
+                    <span style="color: #007aff; cursor: pointer; font-size: 11px; text-transform: none; letter-spacing: 0;" onclick="fetchModels('main')">获取模型列表</span>
+                </div>
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <span style="width: 80px; font-size: 14px; font-weight: 600;">API HOST</span>
+                    <input type="text" id="api-main-host" class="wp-input" style="margin-bottom: 0; border: none; flex: 1; text-align: right; color: #888;" placeholder="https://api.openai.com/v1">
+                </div>
+                <div style="height: 1px; background: #f0f0f0; margin: 0 -20px 15px;"></div>
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <span style="width: 80px; font-size: 14px; font-weight: 600;">API KEY</span>
+                    <input type="password" id="api-main-key" class="wp-input" style="margin-bottom: 0; border: none; flex: 1; text-align: right; color: #888;" placeholder="sk-...">
+                </div>
+                <div style="height: 1px; background: #f0f0f0; margin: 0 -20px 15px;"></div>
+                <div style="display: flex; align-items: center;">
+                    <span style="width: 80px; font-size: 14px; font-weight: 600;">MODEL</span>
+                    <select id="api-main-model" class="wp-input" style="margin-bottom: 0; border: none; flex: 1; direction: rtl; appearance: none; -webkit-appearance: none; color: #888; font-family: inherit;">
+                        <option value="gpt-4o-mini">gpt-4o-mini</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="wp-card-title" style="color: #888; padding: 0 10px; margin-top: 30px;">TEMPERATURE · 模型温度 (<span id="temp-display">1.0</span>)</div>
+            <div class="wp-card" style="background: #fff; border-radius: 16px; margin-bottom: 20px;">
+                <div class="wp-slider-row" style="margin: 5px 0;">
+                    <input type="range" id="api-temp" class="ios-slider wp-slider" min="0" max="2" step="0.1" value="1.0" oninput="document.getElementById('temp-display').innerText=this.value" style="width: 100%;">
+                </div>
+            </div>
+
+            <div class="wp-card-title" style="color: #888; padding: 0 10px; margin-top: 30px;">PRESETS · 预设管理</div>
+            <div class="wp-card" style="background: #fff; border-radius: 16px; padding: 0;">
+                <div style="display: flex; align-items: center; padding: 15px 20px;">
+                    <span style="width: 80px; font-size: 14px; font-weight: 600;">载入配置</span>
+                    <select id="api-preset-select" class="wp-input" onchange="loadSelectedPreset()" style="margin-bottom: 0; border: none; flex: 1; direction: rtl; appearance: none; -webkit-appearance: none; color: #888;">
+                        <option value="">-- 选择预设 --</option>
+                    </select>
+                </div>
+                <div style="height: 1px; background: #f0f0f0;"></div>
+                <div style="color: #007aff; text-align: center; padding: 15px 0; font-size: 14px; cursor: pointer; font-weight: 500;" onclick="showSavePresetAlert()">
+                    保存当前配置为预设
+                </div>
+                <div style="height: 1px; background: #f0f0f0;"></div>
+                <div style="color: #ff3b30; text-align: center; padding: 15px 0; font-size: 14px; cursor: pointer; font-weight: 500;" onclick="showDeletePresetAlert()">
+                    删除选中的预设
+                </div>
+            </div>
+
+            <div style="height:80px;"></div>
+        </div>
+    </div>
+
+    <div id="sub-wallpaper" class="sub-page">
+        <div class="sub-header" style="justify-content: center;">
+            <div class="back-btn" onclick="cancelWallSettings()" style="left: 16px; position: absolute; font-size: 16px; color: #888; cursor: pointer;">取消</div>
+            <span style="color: #111; font-weight: 700; font-size: 17px;">美化与墙纸</span>
+            <div class="save-btn" onclick="saveWallSettings()" style="right: 16px; position: absolute; font-size: 16px; color: #007aff; font-weight: 600; cursor: pointer;">保存</div>
+        </div>
+        
+        <input type="file" id="setting-icon-file" style="display:none" accept="image/*">
+        <input type="file" id="setting-wall-file" style="display:none" accept="image/*">
+        
+        <div class="sub-content" style="padding: 20px 16px; background: #fff;">
+
+            <div class="wp-card">
+                <div class="wp-card-title"><span class="wp-star">★</span> GLOBAL FONT</div>
+                <input type="text" id="global-font-url" class="wp-input" placeholder="输入字体 URL 后回车应用">
+                
+                <div class="wp-slider-row">
+                    <span>A-</span>
+                    <input type="range" id="font-size-slider" class="ios-slider wp-slider" min="12" max="20" value="14">
+                    <span>A+</span>
+                </div>
+                
+                <div class="wp-local-font">
+                    <div class="wp-font-icon">TT<div class="wp-plus">+</div></div>
+                    <div class="wp-font-text">
+                        <div>上传本地字体</div>
+                        <div class="sub">支持 TTF / WOFF / OTF 格式</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wp-card" style="display: flex; gap: 20px; align-items: center;">
+                <div class="wp-wall-preview-wrap">
+                    <div class="wp-wall-preview upload-img" id="setting-wallpaper-preview" style="background-image: url('https://i.postimg.cc/0QKgR8Dt/IMG-5823.jpg');">
+                        <div class="wp-cam-icon">📷</div>
+                    </div>
+                    <div class="wp-wall-label">★ 上传壁纸</div>
+                </div>
+                
+                <div class="wp-wall-controls" style="flex: 1;">
+                    <div class="wp-action-btn" onclick="resetWallpaper()">↺ Recover</div>
+                    
+                    <div class="wp-blur-title">壁纸边缘模糊 (Ins风)</div>
+                    <div class="wp-blur-options">
+                        <div class="wp-blur-opt active" onclick="setWallBlur('none', this)">无</div>
+                        <div class="wp-blur-opt" onclick="setWallBlur('top', this)">上</div>
+                        <div class="wp-blur-opt" onclick="setWallBlur('bottom', this)">下</div>
+                        <div class="wp-blur-opt" onclick="setWallBlur('both', this)">双向</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wp-card">
+                <div class="wp-card-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div><span class="wp-star">★</span> ICON STYLE</div>
+                    <div class="wp-action-btn" onclick="resetIconStyles()" style="margin: 0; padding: 4px 10px; font-size: 11px; background: #eee; font-weight: normal; color: #888;">恢复默认</div>
+                </div>
+                
+                <div class="wp-slider-row" style="margin-top: 15px;">
+                    <span style="font-size: 13px; width: 30px; color: #ccc;">大小</span>
+                    <input type="range" id="icon-size-slider" class="ios-slider wp-slider" min="40" max="75" value="60" oninput="applyIconStyle('size', this.value)">
+                </div>
+                <div class="wp-slider-row">
+                    <span style="font-size: 13px; width: 30px; color: #ccc;">圆角</span>
+                    <input type="range" id="icon-radius-slider" class="ios-slider wp-slider" min="0" max="35" value="16" oninput="applyIconStyle('radius', this.value)">
+                </div>
+                <div class="s-item-input" style="padding: 0; margin-top: 20px; border-top: 1px dashed #f0f0f0; padding-top: 15px;">
+                    <div class="s-item-label" style="font-size: 14px; color: #999;">图标细外边框</div>
+                    <div style="flex:1; text-align:right;">
+                        <label class="ios-switch"><input type="checkbox" id="icon-border-switch" onchange="applyIconStyle('border', this.checked)"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wp-card" style="box-shadow: none; background: #f9f9fb; padding-top: 20px;">
+                <div class="wp-card-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div><span class="wp-star">☆</span> APP ICONS</div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 11px; color: #aaa; font-weight: normal;">白字模式</span>
+                        <label class="ios-switch" style="transform: scale(0.7); margin-right: -10px; margin-top: -2px;">
+                            <input type="checkbox" id="app-text-color-switch" onchange="applyAppTextColor(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div id="wp-app-icon-list">
+                    </div>
+            </div>
+                        <div class="wp-card-title" style="color: #888; padding: 0 10px; margin-top: 30px;">PRESETS · 皮肤预设</div>
+            <div class="wp-card" style="background: #fff; border-radius: 16px; padding: 0;">
+                <div style="display: flex; align-items: center; padding: 15px 20px;">
+                    <span style="width: 80px; font-size: 14px; font-weight: 600;">载入主题</span>
+                    <select id="wall-preset-select" class="wp-input" onchange="loadSelectedWallPreset()" style="margin-bottom: 0; border: none; flex: 1; direction: rtl; appearance: none; -webkit-appearance: none; color: #888;">
+                        <option value="">-- 选择预设 --</option>
+                    </select>
+                </div>
+                <div style="height: 1px; background: #f0f0f0;"></div>
+                <div style="color: #007aff; text-align: center; padding: 15px 0; font-size: 14px; cursor: pointer; font-weight: 500;" onclick="showSaveWallPresetAlert()">
+                    将当前桌面保存为预设
+                </div>
+                <div style="height: 1px; background: #f0f0f0;"></div>
+                <div style="color: #ff3b30; text-align: center; padding: 15px 0; font-size: 14px; cursor: pointer; font-weight: 500;" onclick="showDeleteWallPresetAlert()">
+                    删除选中的预设
+                </div>
+            </div>
+            
+            <div style="height: 100px;"></div>
+    </div>
+    </div>
+
+
+    <div class="home-bar" onclick="closeAllApps()"></div>
+
+</div></div>
+
+    <div id="app-window-appstore" class="app-window" style="display: none; background: #fff; flex-direction: column; z-index: 9000;">
+        <div class="as-header">
+            <div class="as-back" onclick="closeAllApps()">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="#007aff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </div>
+            <div class="as-title">App Store</div>
+        </div>
+        
+        <div class="as-list" id="as-list" style="padding-bottom: 50px;"></div>
+        
+        <div class="home-bar" onclick="closeAllApps()"></div>
+    </div>
+</div></div>
+
+    <div class="setting-popup-overlay" id="setting-sys-alert">
+        <div class="setting-popup-box">
+            <h2 class="sp-title" id="sp-alert-title">Notice</h2>
+            <p class="sp-text" id="sp-alert-text">...</p>
+            <div class="sp-buttons">
+                <button class="sp-btn primary" onclick="closeSettingAlert()">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-popup-overlay" id="setting-sys-confirm">
+        <div class="setting-popup-box">
+            <h2 class="sp-title">Warning</h2>
+            <p class="sp-text" id="sp-confirm-text">确定要执行此操作吗？</p>
+            <div class="sp-buttons">
+                <button class="sp-btn cancel" onclick="closeSettingConfirm()">取消</button>
+                <button class="sp-btn danger" id="sp-confirm-btn">删除</button>
+            </div>
+        </div>
+    </div>
+    <div class="setting-popup-overlay" id="setting-sys-prompt">
+        <div class="setting-popup-box">
+            <h2 class="sp-title" id="sp-prompt-title">输入</h2>
+            <p class="sp-text" id="sp-prompt-desc">请输入：</p>
+            <input type="text" id="sp-prompt-input" class="sp-input" placeholder="起个好听的名字...">
+            <div class="sp-buttons">
+                <button class="sp-btn cancel" onclick="closeSettingPrompt()">取消</button>
+                <button class="sp-btn primary" id="sp-prompt-confirm">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ios-action-sheet-overlay" id="chat-delete-sheet">
+        <div class="ios-action-sheet-bg" onclick="CloseChatDeleteSheet()"></div>
+        <div class="ios-action-sheet">
+            <div class="sheet-group">
+                <div class="sheet-text">删除后，将清空该聊天的消息记录<br>此操作不可恢复</div>
+                <button class="sheet-btn danger" id="sheet-delete-btn">删除聊天</button>
+            </div>
+            <button class="sheet-btn cancel" onclick="CloseChatDeleteSheet()">取消</button>
+        </div>
+    </div>
+    
+    <div class="ios-notification" id="ios-notification">
+        <div class="ios-notif-icon-wrap">
+            <img id="ios-notif-icon" src="https://i.postimg.cc/HxnxmVjP/wu-biao-ti119-20260117102207.png" class="ios-notif-app-icon">
+        </div>
+        <div class="ios-notif-content">
+            <div class="ios-notif-header">
+                <span class="ios-notif-name" id="ios-notif-name">牢妈。^_^</span>
+                <span class="ios-notif-time">现在</span>
+            </div>
+            <div class="ios-notif-text" id="ios-notif-text">你收到了一条消息</div>
+        </div>
+    </div>
+
+    <div class="msg-menu-overlay" id="msg-menu-overlay">
+        <div class="msg-menu-backdrop" onclick="ChatModule.closeMsgMenu()"></div>
+        <div id="msg-menu-clone-container"></div>
+        <div id="msg-reaction-pill" class="msg-reaction-pill">
+            <span onclick="ChatModule.addReaction('🥰')">🥰</span>
+            <span onclick="ChatModule.addReaction('🥺')">🥺</span>
+            <span onclick="ChatModule.addReaction('🤓')">🤓</span>
+            <span onclick="ChatModule.addReaction('😭')">😭</span>
+            <span onclick="ChatModule.addReaction('‼️')">‼️</span>
+            <span onclick="ChatModule.addReaction('❓')">❓</span>
+            <div class="msg-reaction-tail-1"></div>
+            <div class="msg-reaction-tail-2"></div>
+        </div>
+
+        <div id="msg-action-menu" class="msg-menu-list">
+            <div class="msg-menu-item" onclick="ChatModule.enterReplyMode()"><span>回复</span> <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z" fill="currentColor"/></svg></div>
+            <div class="msg-menu-item" onclick="ChatModule.customSticker()"><span>附加贴纸</span> <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="15" cy="10" r="1.5" fill="currentColor"/></svg></div>
+            <div class="msg-menu-divider"></div>
+            
+            <div class="msg-menu-item" onclick="ChatModule.handleCopy()"><span>拷贝</span> <svg viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div class="msg-menu-item" onclick="ChatModule.handleTranslate()"><span>翻译</span> <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 8a6 6 0 0 1 12 0M12 14l-4 8M18 22l-4-8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div class="msg-menu-item" onclick="ChatModule.openMoreMenu()"><span>更多...</span> <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/></svg></div>
+        </div>
+    </div>
+
+    <div class="ios-action-sheet-overlay" id="msg-more-sheet">
+        <div class="ios-action-sheet-bg" onclick="ChatModule.closeMoreMenu()"></div>
+        <div class="ios-action-sheet">
+            <div class="sheet-group" id="msg-more-options">
+                </div>
+            <button class="sheet-btn cancel" onclick="ChatModule.closeMoreMenu()">取消</button>
+        </div>
+    </div>
+
+<div id="ins-global-modal" class="ins-modal-overlay">
+    <div class="ins-modal-box">
+        <h3 id="ins-modal-title">提示</h3>
+        <p id="ins-modal-desc">内容</p>
+        <input type="text" id="ins-modal-input" class="ins-modal-input" placeholder="输入内容..." />
+        <div class="ins-modal-actions">
+            <button id="ins-modal-cancel" class="ins-btn-cancel">取消</button>
+            <button id="ins-modal-confirm" class="ins-btn-confirm">确认</button>
+        </div>
+    </div>
+</div>
+
+
+    <div class="mind-modal-overlay" id="mind-modal-overlay">
+        <div class="mind-modal-bg" onclick="ChatModule.closeMindModal()"></div>
+        <div class="mind-card">
+            <div class="mind-header">
+                <div class="mind-back" onclick="ChatModule.closeMindModal()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="#e1a41b" stroke-width="2.5" fill="none"><path d="M15 18l-6-6 6-6"/></svg>备忘录
+                </div>
+                <div class="mind-date" id="mind-date">时间</div>
+                <div class="mind-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <div onclick="ChatModule.prevMind()" id="mind-prev-btn" style="cursor: pointer; color: #e1a41b; transition: 0.2s;"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M15 18l-6-6 6-6"/></svg></div>
+                    <div onclick="ChatModule.nextMind()" id="mind-next-btn" style="cursor: pointer; color: #e1a41b; transition: 0.2s;"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 18l6-6-6-6"/></svg></div>
+                </div>
+            </div>
+            <div class="mind-scroll" style="padding-bottom: 60px;"> <div class="mind-title">日記♡(ˆ꜆ . ω . ). ω . ꜀ˆ)♡</div>
+                <div class="mind-weather">
+                    <div class="mind-w-line"></div>
+                    <span id="mind-weather-text">雨 | 24°C</span>
+                </div>
+                <div class="mind-content" id="mind-content">...</div>
+                <div class="mind-tags" id="mind-tags"></div>
+                
+                <div class="mind-section-title">待办事项</div>
+                <div id="mind-todos" class="mind-todos"></div>
+
+                <div class="mind-env-box">
+                    <div class="env-title">当前环境</div>
+                    <div class="env-text" id="mind-env">...</div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+    <div class="kr-popup-overlay" id="kr-memory-popup">
+        <div class="kr-popup-backdrop" onclick="ChatModule.closeMemoryPopup()"></div>
+        <div class="kr-mem-box">
+            
+            <div class="kr-mem-cover">
+                <div class="kr-mem-header-top">
+                    <div class="kr-mem-back" onclick="ChatModule.closeMemoryPopup()">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kr-mem-profile-wrap">
+                <div class="kr-mem-avatar upload-img" style="background-image: url('https://i.postimg.cc/HxnxmVjP/wu-biao-ti119-20260117102207.png');"></div>
+                
+                <div class="kr-mem-top-row">
+                    <div class="kr-mem-name-col">
+                        <div class="kr-mem-name">Control Center</div>
+                        <div class="kr-mem-handle">@ai_context</div>
+                    </div>
+                </div>
+                
+                <div class="kr-mem-bio">ㅎㅇ... 控制好记忆条数，才不会Token爆炸哦🤍</div>
+
+                <div class="kr-mem-setting-card">
+                    <div class="setting-label">> < 携带记忆数</div>
+                    <div class="setting-input-wrap">
+                        <input type="number" id="chat-memory-limit" class="kr-mem-input" placeholder="留空" value="20">
+                        <span class="kr-mem-unit">条</span>
+                    </div>
+                </div>
+                                <div class="kr-mem-setting-card" style="flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                        <div class="setting-label">> < 聊天壁纸</div>
+                        <div class="wp-action-btn" onclick="ChatModule.resetChatWallpaper()" style="margin: 0; padding: 4px 10px; font-size: 11px; background: #eee;">恢复默认</div>
+                    </div>
+                    <div style="display: flex; gap: 15px; width: 100%; align-items: center;">
+                        <div class="wp-wall-preview" id="chat-wallpaper-preview" onclick="triggerChatWallUpload()" style="background-color: #f5f5f5; cursor: pointer;">
+                            <div class="wp-cam-icon">📷</div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="wp-blur-title" style="margin-bottom: 6px; font-size: 11px; color: #aaa;">壁纸大面积渐白</div>
+                            <div class="wp-blur-options" style="background: #f5f5f5;">
+                                <div class="wp-blur-opt chat-blur-opt active" onclick="ChatModule.setChatWallBlur('none', this)">无</div>
+                                <div class="wp-blur-opt chat-blur-opt" onclick="ChatModule.setChatWallBlur('top', this)">上</div>
+                                <div class="wp-blur-opt chat-blur-opt" onclick="ChatModule.setChatWallBlur('bottom', this)">下</div>
+                                <div class="wp-blur-opt chat-blur-opt" onclick="ChatModule.setChatWallBlur('both', this)">双向</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kr-mem-save-btn-large" onclick="ChatModule.saveMemorySettings()">
+                    保存设置 ✦
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+<div id="ins-mailbox-overlay" class="ins-mailbox-overlay">
+    <div class="ins-mailbox-container">
+        <div class="im-header">
+            <div class="im-close" onclick="ChatModule.closeMailbox()">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#333" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </div>
+            <div class="im-title">通知记录</div>
+            <div class="im-right"></div>
+        </div>
+        <div class="im-list" id="im-request-list">
+            </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+
+<script src="script.js"></script>
+<script src="api.js"></script> 
+
+<script src="engine.js"></script> 
+
+<script src="chat.js"></script>
+<script src="setting.js"></script>
+</body>
+</html>

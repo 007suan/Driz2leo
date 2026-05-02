@@ -1,0 +1,576 @@
+/* ==========================================================================
+   1. ROOT VARIABLES & GLOBAL RESET (全局变量与重置)
+   ========================================================================== */
+/* ==================== 壁纸独立层与图标变量 ==================== */
+:root {
+    --desk-icon-size: 60px;
+    --desk-icon-radius: 16px;
+    --desk-icon-border: none; }
+.phone-wallpaper-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-color: #ffffff; /* 换成纯白底色，边缘过渡会更自然 */
+    z-index: 0; /* 垫在最下面 */
+    pointer-events: none; }
+.phone-wallpaper-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--wall-gradient, transparent); 
+    pointer-events: none; }
+.desktop-wrapper, .dock, .status-bar, .desktop-footer-controls {
+    position: relative;
+    z-index: 1;  }
+.app-icon {
+    width: var(--desk-icon-size) !important;
+    height: var(--desk-icon-size) !important;
+    border-radius: var(--desk-icon-radius) !important;
+    border: var(--desk-icon-border) !important;
+    box-sizing: border-box;
+    transition: all 0.3s ease; }
+/* ==================== 桌面图标文字颜色控制 ==================== */
+:root {
+    --desk-app-text-color: #000000;
+    --desk-app-text-shadow: none; }
+/* 强制接管桌面和 Dock 上的 app 名字颜色 */
+.app-name {
+    color: var(--desk-app-text-color) !important;
+    text-shadow: var(--desk-app-text-shadow) !important;
+    transition: color 0.3s ease, text-shadow 0.3s ease; }
+
+
+:root {
+    --bg-color: #f5f5f5;
+    --font-family: 'bulangni', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --text-color: #666;
+    --app-icon-size: 62px;
+    --dock-bg: rgba(208, 208, 208, 0.7);
+} 
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+}
+
+input, textarea, [contenteditable="true"] { 
+    -webkit-user-select: text; user-select: text; 
+}
+html { -webkit-text-size-adjust: 100%; height: 100dvh; }
+body { margin: 0; font-family: var(--font-family); font-weight: normal; background-color: #f0f2f5; height: 100%; overflow: hidden; }
+
+/* iOS风输入框样式 & 全局空文字防断触 */
+[contenteditable="true"] { background-color: rgba(235, 235, 240, 0.8); border-radius: 6px; padding: 2px 6px; caret-color: #007aff; min-width: 20px; cursor: text; transition: background-color 0.2s; }
+[contenteditable="true"]:focus { background-color: rgba(225, 225, 230, 0.9); outline: none; }
+.edit-text:empty::before { 
+    content: '写点什么...'; 
+    color: rgba(0, 0, 0, 0.3); 
+    pointer-events: none; 
+    font-weight: normal; }
+.edit-text:empty { 
+    min-width: 60px;
+    min-height: 20px; 
+    display: inline-block; }
+
+/* ==========================================================================
+   2. PHONE CONTAINER & GLOBAL LAYOUT (手机容器与全局布局)
+   ========================================================================== */
+.phone-screen { width: 100%; height: 100vh; position: relative; overflow: hidden; display: flex; flex-direction: column; background-color: #ffffff; overscroll-behavior: none; }
+.phone-screen::before { content: ''; position: fixed !important; top: -20px; left: -20px; width: calc(100% + 40px); height: calc(100% + 40px); z-index: -1; background-image: var(--wall-url, none); background-color: #8e8e93; background-size: cover; background-position: center; filter: blur(var(--bg-blur, 0px)) brightness(var(--bg-dim, 100%)); transition: filter 0.3s ease, background-image 0.3s ease; }
+.phone-screen::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background: radial-gradient(circle, transparent 60%, rgba(0,0,0, var(--bg-vignette, 0)) 100%); transition: background 0.2s; }
+
+/* 状态栏 */
+.status-bar { height: 47px; display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 0 26px; font-size: 15px; font-weight: 600; color: #000; z-index: 1000; position: fixed; top: 0; width: 100%; pointer-events: none; }
+.status-left { display: flex; align-items: center; gap: 4px; }
+.status-star { font-size: 12px; margin-top: 1px; pointer-events: auto; cursor: text; }
+.right-icons { display: flex; align-items: center; gap: 6px; }
+.status-icon { height: 18px; width: auto; display: block; }
+.icon-battery { height: 26px; }
+
+/* 底部触控条 */
+.home-bar { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; background-color: #000; border-radius: 3px; z-index: 1001; cursor: pointer; }
+.home-bar:active { background-color: #555; }
+
+/* iOS 专属修复：原生的 color input 变身全屏隐形垫板 */
+.drw-color-picker {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.001; 
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    background: transparent;
+    z-index: 1; 
+    cursor: pointer; }
+.drw-header, .drw-song-bar, .drw-input-bar, .drw-grid, .drw-footer {
+    position: relative;
+    z-index: 2; }
+.edit-mode .drw-color-picker {
+    pointer-events: none; }
+/* ==========================================================================
+   3. DESKTOP BASE & GRID (桌面网格系统与 Dock 栏)
+   ========================================================================== */
+.desktop-wrapper { width: 100%; height: 100%; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.desktop-wrapper::-webkit-scrollbar { display: none; }
+
+.desktop-page {
+    min-width: 100vw; height: 100%; scroll-snap-align: start;
+    padding: 100px 20px 150px 20px; box-sizing: border-box;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 84px; gap: 18px 12px; 
+    align-content: start; grid-auto-flow: dense;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; 
+}
+.desktop-page::-webkit-scrollbar { display: none; }
+
+/* 尺寸定义 */
+.grid-item-1x1 { grid-column: span 1; grid-row: span 1; display: flex; flex-direction: column; align-items: center; }
+.grid-item-2x2 { grid-column: span 2; grid-row: span 2; width: 100%; height: 100%; }
+.grid-item-4x2 { grid-column: span 4; grid-row: span 2; width: 100%; height: 100%; }
+.grid-item-4x4 { grid-column: span 4; grid-row: span 4; width: 100%; height: 100%; }
+
+/* App 基础样式 (无阴影版) */
+.app-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: transform 0.1s ease; }
+.app-item:active { transform: scale(0.95); }
+.app-icon { 
+    width: var(--app-icon-size); height: var(--app-icon-size); border-radius: 14px; 
+    background-size: cover; background-position: center; background-color: transparent; 
+    position: relative; overflow: visible; transform: translateZ(0); backface-visibility: hidden; 
+}
+.app-name { font-size: 11px; color: #333; text-align: center; cursor: pointer; margin-top: 5px; font-weight: 600; }
+
+/* 底部控件区 */
+.desktop-footer-controls { position: absolute; bottom: 130px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 80; pointer-events: none; }
+.search-pill { pointer-events: auto; margin: 0 auto; background: rgba(255,255,255,0.5); padding: 4px 12px; border-radius: 20px; display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; backdrop-filter: blur(10px); cursor: pointer; width: fit-content; }
+.desktop-pagination { display: flex; gap: 8px; pointer-events: auto; }
+.d-dot { width: 7px; height: 7px; background: rgba(0,0,0,0.2); border-radius: 50%; transition: all 0.3s; }
+.d-dot.active { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+/* 组件底部小字标签 */
+.tw-bottom-label { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: rgba(0, 0, 0, 0.5); pointer-events: none; z-index: 10; letter-spacing: 0.5px; white-space: nowrap; }
+
+/* Dock 栏进化：透明、轻盈 */
+.dock { 
+    position: absolute; bottom: 15px; left: 15px; right: 15px; height: 100px; 
+    background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border: 0.5px solid rgba(255, 255, 255, 0.2); border-radius: 38px; 
+    display: flex; justify-content: center; gap: 22px; align-items: center; padding: 0 10px; z-index: 50; 
+}
+.dock .app-name { display: none !important; }
+
+
+/* ==========================================================================
+   4. APP WINDOWS & ANIMATIONS (应用窗口与丝滑过渡)
+   ========================================================================== */
+.app-window {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 5000;
+    transform-origin: center center; will-change: transform, opacity;
+}
+@keyframes appOpen {
+    0% { transform: scale(0.8); opacity: 0; border-radius: 40px; }
+    100% { transform: scale(1); opacity: 1; border-radius: 0; }
+}
+@keyframes appClose {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.85); opacity: 0; }
+}
+.app-window.opening { animation: appOpen 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; display: flex !important; }
+.app-window.closing { animation: appClose 0.25s cubic-bezier(0.3, 1, 0.3, 1) forwards; }
+
+/* App Store 样式与下载动画 */
+.as-header { padding: 50px 20px 15px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 15px; }
+.as-back { cursor: pointer; width: 30px; height: 30px; }
+.as-title { font-size: 34px; font-weight: 800; color: #000; letter-spacing: 0.5px; }
+.as-list { padding: 20px; overflow-y: auto; height: calc(100% - 130px); }
+.as-list::-webkit-scrollbar { display: none; }
+.as-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #f5f5f5; }
+.as-icon { width: 65px; height: 65px; border-radius: 16px; background-size: cover; background-position: center; border: 1px solid rgba(0,0,0,0.08); }
+.as-info { flex: 1; }
+.as-name { font-size: 17px; font-weight: 700; color: #333; margin-bottom: 4px; }
+.as-desc { font-size: 13px; color: #8e8e93; }
+.as-btn { background: #f2f2f7; color: #007aff; font-weight: 800; font-size: 15px; padding: 7px 20px; border-radius: 20px; border: none; cursor: pointer; width: 76px; text-align: center; transition: 0.2s; }
+.as-btn:active { transform: scale(0.95); opacity: 0.8; }
+.as-btn.open { background: #f0f0f8; color: #007aff; }
+.as-btn.downloading { background: transparent; color: transparent; pointer-events: none; border: 3px solid #e5e5ea; border-top-color: #007aff; border-radius: 50%; width: 28px; height: 28px; padding: 0; animation: as-spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes as-spin { 100% { transform: rotate(360deg); } }
+
+
+/* ==========================================================================
+   5. EDIT MODE & DRAG SYSTEM (抖动编辑模式与拖拽占位)
+   ========================================================================== */
+@keyframes jiggle {
+    0% { rotate: -1.5deg; }
+    50% { rotate: 1.5deg; }
+    100% { rotate: -1.5deg; }
+}
+.edit-mode .drag-item, .edit-mode .app-item, .edit-mode .big-photo-widget, .edit-mode .twp-widget-card, .edit-mode .doris-music-card, .edit-mode .pb-widget-card, .edit-mode .dcw-widget, .edit-mode .drw-widget, .edit-mode .w-prof-cover, .edit-mode .w-couple-music, .edit-mode .w-captcha, .edit-mode .w-moments {
+    animation: jiggle 0.3s infinite ease-in-out; will-change: transform; 
+}
+
+/* 拖拽相关状态 */
+.sortable-drag, .ios-drag-chosen { transition: none !important; animation: none !important; }
+.sortable-ghost, .ios-drag-ghost { opacity: 0; }
+.sortable-drag { opacity: 0.9 !important; transform: scale(1.15) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important; }
+.ios-drag-chosen { transform: scale(1.1); box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 9999; border-radius: 24px; }
+.sortable-fallback { transition: none !important; }
+
+/* 隐形占位符与新增页 */
+.empty-slot { width: 100%; height: 100%; border-radius: 14px; pointer-events: none; transition: all 0.2s; }
+.edit-mode .empty-slot { pointer-events: auto; border: none; background: transparent; }
+.add-page-container { min-width: 100vw; height: 100%; scroll-snap-align: start; display: none !important; align-items: center; justify-content: center; }
+.edit-mode-active .add-page-container { display: flex !important; }
+.add-page-btn { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 14px 28px; border-radius: 20px; font-size: 16px; font-weight: bold; color: #333; cursor: pointer; border: 1px solid rgba(0,0,0,0.05); }
+
+/* 左右编辑角标按钮 */
+.add-widget-btn, .done-edit-btn { position: fixed; top: 60px; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 6px 18px; border-radius: 20px; color: #000; font-size: 14px; font-weight: 700; z-index: 10000; display: none; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; }
+.add-widget-btn { left: 20px; } .done-edit-btn { right: 20px; }
+.edit-mode-active .add-widget-btn, .edit-mode-active .done-edit-btn { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* iOS 原生删除徽章 */
+.delete-badge { position: absolute; top: -6px; left: -6px; width: 24px; height: 24px; background: rgba(220, 220, 225, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 50%; display: none; align-items: center; justify-content: center; z-index: 100; cursor: pointer; }
+.delete-badge::after { content: ''; width: 12px; height: 2.5px; background: #8e8e93; border-radius: 2px; }
+.edit-mode .drag-item:not(.undeletable) .delete-badge { display: flex; animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.big-photo-widget .delete-badge, .pb-widget-card .delete-badge, .dcw-widget .delete-badge, .drw-widget .delete-badge, .doris-music-card .delete-badge, .w-prof-cover .delete-badge, .w-couple-music .delete-badge, .w-captcha .delete-badge, .w-moments .delete-badge { top: -8px; left: -8px; }
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+
+/* ==========================================================================
+   6. WIDGET PANEL & IOS 18 TABS (组件库弹窗与分类)
+   ========================================================================== */
+.widget-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.15); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 20000; display: none; align-items: flex-end; justify-content: center; }
+.widget-panel { background: rgba(248, 248, 250, 0.92); backdrop-filter: blur(40px) saturate(150%); -webkit-backdrop-filter: blur(40px) saturate(150%); width: 100%; height: 85vh; border-top-left-radius: 40px; border-top-right-radius: 40px; padding: 24px 20px 0 20px; box-sizing: border-box; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1); display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgba(0,0,0,0.06); }
+.widget-panel.active { transform: translateY(0); }
+.wp-handle { width: 40px; height: 5px; background: rgba(0,0,0,0.12); border-radius: 3px; margin: 0 auto 20px; }
+.wp-title-box { text-align: center; margin-bottom: 20px; }
+.wp-title { font-size: 20px; font-weight: 800; color: #333; letter-spacing: 0.5px; margin-bottom: 4px; }
+.wp-sub { font-size: 11px; color: #888; font-weight: 600; }
+.widget-library-list { display: flex; flex-direction: column; gap: 20px; overflow-y: auto; height: 100%; padding-bottom: 60px; }
+.widget-library-list::-webkit-scrollbar { display: none; }
+.wp-item-card { background: #fff; border-radius: 28px; padding: 18px; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s; }
+.wp-item-card:active { transform: scale(0.97); }
+.wp-preview-container { width: 100%; background: #f2f2f7; border-radius: 20px; padding: 15px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+.wp-preview-scaler { transform: scale(0.85); transform-origin: center center; display: flex; justify-content: center; align-items: center; }
+.wp-preview-scaler > * { width: 100%; height: 100%; } 
+.wp-info-row { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+.wp-name { font-size: 15px; font-weight: 800; color: #333; margin-bottom: 4px; }
+.wp-size { font-size: 10px; color: #999; font-weight: 700; background: #f5f5f5; padding: 2px 6px; border-radius: 6px; }
+.wp-add-btn { background: #333; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+/* 🌟 iOS 18 风格级分段选择器 */
+.wp-tabs-container { background: rgba(118, 118, 128, 0.12); border-radius: 8px; padding: 2px; display: flex; margin: 10px 0 20px 0; position: relative; user-select: none; }
+.wp-tab { flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 600; color: #000; position: relative; z-index: 2; cursor: pointer; transition: color 0.2s; border-radius: 6px; }
+.wp-tab.active { color: #000; }
+.tab-slider { position: absolute; top: 2px; left: 2px; width: calc(25% - 1px); height: calc(100% - 4px); background: #fff; border-radius: 6.5px; box-shadow: 0 3px 8px rgba(0,0,0,0.12), 0 3px 1px rgba(0,0,0,0.04); z-index: 1; transition: transform 0.25s cubic-bezier(0.3, 1, 0.3, 1); }
+
+
+/* ==========================================================================
+   7. WIDGET STYLES (无阴影纯净韩系小组件库)
+   ========================================================================== */
+
+/* iScreen 照片 (2x2) */
+.big-photo-widget { width: 100%; height: auto; aspect-ratio: 1/1; background: #fff; border-radius: 24px; position: relative; border: 1px solid rgba(0,0,0,0.05); background-size: cover; background-position: center; overflow: visible !important; transform: scale(0.95); }
+.photo-tag { position: absolute; bottom: 10px; left: 12px; font-size: 10px; color: #888; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px); border: 1px solid rgba(0,0,0,0.05); }
+
+/* 🌟 Captcha 验证码 1:1 结构 (2x2) */
+.w-captcha { background: transparent; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 5px; transform: scale(0.95); }
+.w-cap-top { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; width: 90%; margin-bottom: 8px; position: relative; box-sizing: border-box; }
+.w-cap-top::after { content: ''; position: absolute; bottom: -5px; left: 20px; border-width: 5px 5px 0; border-style: solid; border-color: rgba(0,0,0,0.08) transparent transparent transparent; }
+.w-cap-top::before { content: ''; position: absolute; bottom: -4px; left: 20px; border-width: 5px 5px 0; border-style: solid; border-color: #fff transparent transparent transparent; z-index: 1; }
+.w-cap-chk { width: 14px; height: 14px; border: 1.5px solid #ccc; border-radius: 2px; }
+.w-cap-lbl { font-size: 11px; color: #333; font-weight: 500; font-family: -apple-system, sans-serif; }
+.w-cap-bottom { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 8px; width: 100%; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
+.w-cap-row-inp { display: flex; gap: 6px; }
+.w-cap-inp { flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 4px 6px; font-size: 10px; color: #aaa; background: transparent; outline: none; }
+.w-cap-btn { background: #4b4b4b; color: #fff; font-size: 10px; font-weight: bold; border-radius: 4px; padding: 4px 10px; display: flex; align-items: center; justify-content: center; }
+.w-cap-img-row { display: flex; gap: 6px; align-items: center; height: 50px; }
+.w-cap-img { flex: 1; height: 100%; background-color: #f5f5f5; border-radius: 4px; background-size: cover; background-position: center; border: 1px solid rgba(0,0,0,0.03); }
+.w-cap-tools { display: flex; flex-direction: column; gap: 6px; justify-content: center; color: #999; }
+.w-cap-tools svg { width: 14px; height: 14px; }
+
+/* ins风主页 (4x4 完美还原：正方形 + 文案呼吸感 + 底部彻底渐变融入) */
+.w-prof-cover { 
+    background-color: transparent; 
+    border-radius: 28px; 
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    position: relative; 
+    overflow: hidden; 
+    box-sizing: border-box; 
+    display: flex; 
+    flex-direction: column; }
+.w-pc-bg { 
+    width: 100%; 
+    height: 48%; 
+    background-color: #f2f2f7; 
+    background-size: cover; 
+    background-position: center; 
+    flex-shrink: 0; }
+.w-pc-card { 
+    width: 100%; 
+    flex: 1; 
+    margin-top: -24px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    position: relative; 
+    padding-bottom: 15px; 
+    z-index: 1; }
+.w-pc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-top-left-radius: 24px; 
+    border-top-right-radius: 24px; 
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px); 
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+    z-index: -1; }
+/* 头像：完美压在交界处 */
+.w-pc-avatar { 
+    width: 82px; height: 82px; border-radius: 50%; 
+    background-color: #ddd; background-size: cover; background-position: center; 
+    border: 3.5px solid #fff; 
+    margin-top: -42px; 
+    margin-bottom: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04); 
+    z-index: 2; }
+.w-pc-name { font-size: 16px; font-weight: 800; color: #333; line-height: 1.2; margin-bottom: 5px; }
+.w-pc-handle { font-size: 11px; color: #888; margin-bottom: 12px; }
+.w-pc-desc { font-size: 12px; color: #555; font-weight: 600; margin-bottom: 16px; }
+.w-pc-pin { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #999; background: rgba(0,0,0,0.04); padding: 4px 10px; border-radius: 12px; }
+.w-pc-pin svg { width: 12px; height: 12px; }
+
+/* DorisRecord 纯净面板 (4x4 优化正方形 & 支持换色) */
+.drw-widget { 
+    padding: 16px 16px 16px 16px; 
+    border-radius: 28px; 
+    height: auto; 
+    aspect-ratio: 1/1;
+    box-sizing: border-box; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; 
+    transform: scale(0.95) translateY(-8px); 
+    cursor: pointer; }
+/* 顶部按钮与标签 */
+.drw-header { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+.drw-btn-circle { width: 28px; height: 28px; border-radius: 6px; background: #fff; border: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; color: #666; }
+.drw-tag-pill { background: #fff; border: 1px solid rgba(0,0,0,0.05); padding: 4px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #555; margin-left: auto; }
+/* 音乐条 */
+.drw-song-bar { background: #fff; border: 1px solid rgba(0,0,0,0.05); border-radius: 12px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.drw-song-img { width: 32px; height: 32px; border-radius: 8px; background: #f0f0f0; background-size: cover; background-position: center; }
+.drw-song-info { flex: 1; line-height: 1.2; }
+.drw-song-name { font-size: 12px; font-weight: 800; color: #333; }
+.drw-song-sub { font-size: 9px; color: #888; margin-top: 2px; }
+.drw-song-close { color: #aaa; background: rgba(0,0,0,0.04); border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+/* 输入条 */
+.drw-input-bar { background: rgba(255,255,255,0.7); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+.drw-input-text { flex: 1; font-size: 11px; color: #444; font-weight: 600; }
+.drw-input-arrow { width: 20px; height: 20px; background: #666; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+.drw-grid { display: flex; gap: 8px; width: 100%; margin-bottom: 8px; }
+.drw-grid-item { 
+    flex: 1; 
+    aspect-ratio: 1 / 1; 
+    background: #fff; 
+    border-radius: 14px; 
+    background-size: cover; 
+    background-position: center; 
+    border: 1px solid rgba(0,0,0,0.04); 
+    display: flex; align-items: center; justify-content: center; 
+    position: relative; overflow: hidden; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+/* 悬浮文字 (love) */
+.drw-img-text { font-size: 11px; font-weight: 800; color: #333; z-index: 2; position: relative; background: rgba(255,255,255,0.7); padding: 2px 8px; border-radius: 8px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+/* 底部脚标 */
+.drw-footer { display: flex; justify-content: flex-end; gap: 6px; margin-top: auto; }
+.drw-foot-pill { background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); padding: 3px 10px; border-radius: 8px; font-size: 9px; color: #888; font-weight: 700; }
+
+/* Couple Music 情侣音乐连线 (4x4) */
+.w-couple-music { background: #fdfdfd; border-radius: 28px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border: 1px solid rgba(0,0,0,0.06); padding: 15px; box-sizing: border-box; transform: scale(0.95) translateY(-5px);}
+.w-cm-svg-line { position: absolute; top: 75px; left: 15%; width: 70%; height: 50px; z-index: 1; pointer-events: none; }
+.w-cm-bubbles { display: flex; gap: 35px; margin-bottom: 15px; z-index: 2; }
+.w-cm-bubble { background: #fff; padding: 6px 12px; border-radius: 12px; font-size: 11px; color: #333; font-weight: 800; border: 1px solid rgba(0,0,0,0.05); }
+.w-cm-avatars { display: flex; gap: 15px; align-items: center; position: relative; z-index: 2; }
+.w-cm-av { width: 65px; height: 65px; border-radius: 50%; background-color: #eee; background-size: cover; background-position: center; border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); position: relative; }
+.w-cm-badge { position: absolute; top: -2px; right: -2px; background: #fff; border: 1px solid rgba(0,0,0,0.1); width: 18px; height: 18px; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #333;}
+.w-cm-text { font-size: 11px; color: #666; font-weight: 600; margin: 15px 0; z-index: 2; }
+.w-cm-player { width: 90%; background: #f4f4f5; border-radius: 16px; padding: 12px 15px; display: flex; flex-direction: column; gap: 8px; z-index: 2; border: 1px solid rgba(0,0,0,0.03); }
+.w-cmp-top { display: flex; justify-content: space-between; align-items: flex-end; }
+.w-cmp-title { font-size: 15px; font-weight: 800; color: #333; }
+.w-cmp-wave { color: #555; }
+.w-cmp-sub { font-size: 10px; color: #888; font-weight: 600; text-align: center; margin-top: -15px; }
+.w-cmp-prog { width: 100%; height: 3px; background: rgba(0,0,0,0.1); border-radius: 1.5px; position: relative; margin-top: 5px; }
+.w-cmp-fill { width: 30%; height: 100%; background: #333; border-radius: 1.5px; position: relative; }
+.w-cmp-time { display: flex; justify-content: space-between; font-size: 9px; color: #888; font-weight: 600; }
+.w-cmp-ctrls { display: flex; justify-content: space-between; align-items: center; padding: 0 5px; color: #222; margin-top: 2px; }
+
+/* PhotoBook 照片书 (4x2) */
+.pb-widget-card { background: #fff; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid rgba(0,0,0,0.05); position: relative; }
+.pb-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+.pb-title { font-size: 14px; font-weight: 800; color: #333; letter-spacing: 0.5px; }
+.pb-date { font-size: 10px; color: #888; font-weight: 600; }
+.pb-photo-row { display: flex; gap: 10px; flex: 1; padding-right: 15px; position: relative; }
+.pb-photo { flex: 1; border-radius: 12px; background-color: #f0f0f0; background-size: cover; background-position: center; border: 1px solid rgba(0,0,0,0.03); }
+.pb-heart { position: absolute; right: -5px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #ddd; }
+
+/* DorisChat 波点气泡 (4x4) */
+.dcw-widget { background: #fff; border-radius: 30px; height: 100%; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }
+.dcw-dot-bg { position: absolute; top: 0; left: 0; width: 100%; height: 120px; background-image: radial-gradient(#d5d5d5 15%, transparent 16%); background-size: 18px 18px; opacity: 0.8; z-index: 0; }
+.dcw-content { z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px; box-sizing: border-box; flex: 1; justify-content: space-between; }
+.dcw-profile-row { display: flex; align-items: center; gap: 12px; margin-top: 30px; background: rgba(255,255,255,0.9); padding: 8px 15px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.03); }
+.dcw-avatar { width: 45px; height: 45px; border-radius: 14px; background-color: #eee; background-size: cover; background-position: center; }
+.dcw-info { display: flex; flex-direction: column; gap: 4px; }
+.dcw-name { font-size: 14px; font-weight: 800; color: #000; }
+.dcw-sub { font-size: 10px; color: #888; }
+.dcw-date { text-align: center; font-size: 10px; color: #999; line-height: 1.4; margin: 10px 0; }
+.dcw-chat-area { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.dcw-heart-icon { color: #dcdcdc; font-size: 18px; }
+.dcw-bubbles { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 0 10px; }
+.dcw-bubble { padding: 8px 12px; border-radius: 16px; font-size: 11px; color: #555; width: fit-content; max-width: 90%; border: 1px solid rgba(0,0,0,0.03); }
+.dcw-bubble.left { background: #f9f9f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+.dcw-bubble.right { background: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+/* 瞬间动态 (4x4) */
+.w-moments { background: #fff; border-radius: 30px; height: 100%; display: flex; flex-direction: column; padding: 15px; box-sizing: border-box; border: 1px solid rgba(0,0,0,0.05); }
+.w-mo-top { font-size: 12px; color: #888; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.w-mo-img { width: 100%; aspect-ratio: 1.2/1; background: #f2f2f7; border-radius: 15px; margin-bottom: 10px; background-size: cover; background-position: center; }
+.w-mo-footer { display: flex; gap: 10px; align-items: flex-start; }
+.w-mo-av { width: 32px; height: 32px; border-radius: 50%; background: #eee; background-size: cover; flex-shrink: 0; }
+.w-mo-content { flex: 1; }
+.w-mo-name { font-size: 11px; font-weight: 800; color: #333; margin-bottom: 2px; }
+.w-mo-text { font-size: 10px; color: #666; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.w-mo-heart { margin-left: auto; color: #ff3b30; font-size: 14px; }
+
+/* ==========================================================================
+   韩系 INS 小组件终极样式集 (防溢出 & 完美正方形版)
+   ========================================================================== */
+/* 统一图片修复：确保高清晰填充且不留白 */
+.upload-img {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: #f2f2f7 !important; }
+/* ★ 关键修复：防止预览面板溢出，确保严格居中缩放 */
+.wp-preview-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; }
+.wp-preview-scaler {
+    transform-origin: center center; }
+
+/*  [4x4] Ins 日记灵动面板 */
+.w-diary { 
+    background-color: #fff; border-radius: 28px; width: 100%; height: auto; aspect-ratio: 1 / 1; 
+    padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.w-diary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+.w-diary-back { color: #aaa; font-size: 11px; font-weight: 600; }
+.w-diary-station { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-shrink: 0; }
+.w-diary-title { font-size: 15px; font-weight: 800; color: #111; letter-spacing: -0.5px; }
+.w-diary-sub { font-size: 10px; color: #999; }
+.w-diary-av { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #f0f0f0; }
+.w-diary-quote { font-size: 9px; color: #666; line-height: 1.3; margin-bottom: 10px; flex-shrink: 0; }
+.w-diary-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+.w-diary-tag { background: #f8f8fa; color: #999; font-size: 8px; padding: 3px 8px; border-radius: 6px; }
+.w-diary-date { color: #ccc; font-size: 8px; }
+.w-diary-note { background: #f8f8fa; border-radius: 12px; padding: 8px 10px; font-size: 8px; color: #777; margin-bottom: auto; line-height: 1.3; position: relative; }
+.w-diary-line { position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: #eee; border-radius: 2px; }
+.w-diary-bottom { flex-shrink: 0; margin-top: 10px; }
+.w-diary-pw { font-size: 12px; font-weight: 800; color: #111; margin-bottom: 2px; }
+.w-diary-pw-sub { font-size: 8px; color: #aaa; margin-bottom: 8px; }
+.w-diary-grid { display: flex; justify-content: space-between; gap: 6px; }
+.w-diary-img { flex: 1; aspect-ratio: 1/1; border-radius: 50%; border: 1px solid #f0f0f0; }
+
+/*  [4x4] Ins 韩系灰 X-面板 */
+.w-xpanel { 
+    background-color: #fff; border-radius: 28px; width: 100%; height: auto; aspect-ratio: 1 / 1; 
+    padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.w-xpanel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0;}
+.w-xpanel-back { font-size: 12px; font-weight: 800; color: #111; }
+.w-xpanel-time { font-size: 11px; font-weight: 800; margin-right: 5px; }
+.w-xpanel-profile { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-shrink: 0;}
+.w-xpanel-av-wrap { position: relative; }
+.w-xpanel-badge { position: absolute; top: -12px; right: -8px; background: #fff; border: 1px solid #eaeaea; font-size: 8px; padding: 2px 4px; border-radius: 6px; z-index: 2; }
+.w-xpanel-av { width: 70px; height: 70px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.1); padding: 2px; background-clip: content-box; }
+.w-xpanel-stats { display: flex; gap: 12px; text-align: center; }
+.w-xpanel-stat span { font-size: 12px; font-weight: 800; display: block; }
+.w-xpanel-stat .sub { font-size: 8px; color: #888; font-weight: 400; }
+.w-xpanel-link { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 9px; font-weight: 600; flex-shrink: 0;}
+.w-xpanel-url { color: #4a90e2; display: flex; align-items: center; gap: 4px; }
+.w-xpanel-date { color: #aaa; }
+.w-xpanel-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-shrink: 0;}
+.w-xpanel-tab { flex: 1; background: #f0f0f0; border-radius: 8px; padding: 5px; text-align: center; font-size: 9px; font-weight: 800; color: #555; }
+.w-xpanel-tab-icon { background: #f0f0f0; border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; }
+.w-xpanel-friends { display: flex; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0;}
+.w-xpanel-friend { text-align: center; }
+.w-xpanel-fav { width: 58px; height: 58px; border-radius: 50%; background-color: #eee; margin-bottom: 3px; }
+.w-xpanel-friend .edit-text { font-size: 8px; color: #666; }
+.w-xpanel-msgs { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;}
+.w-xpanel-msg { background: #f8f8fa; padding: 8px; border-radius: 8px; font-size: 8px; color: #666; }
+
+/* [2x2] 新版：Ins 消息列表 */
+.w-msglist-2x2 { 
+    background-color: #fff; border-radius: 24px; width: 100%; height: auto; aspect-ratio: 1 / 1; 
+    padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+}
+.w-msglist-header-2x2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+.w-msglist-title-2x2 { font-size: 10px; font-weight: 800; color: #111; }
+.w-msglist-close-2x2 { width: 14px; height: 14px; border-radius: 50%; background: #f5f5f5; display: flex; justify-content: center; align-items: center; }
+.w-msglist-body-2x2 { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center;}
+.w-msglist-item-2x2 { display: flex; align-items: center; gap: 8px; position: relative; }
+.w-msglist-time-2x2 { position: absolute; top: -8px; left: 0; font-size: 7px; color: #ccc; font-weight: 600; }
+.w-msglist-av-wrap-2x2 { position: relative; flex-shrink: 0; }
+.w-msglist-av-2x2 { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #f0f0f0; }
+.w-msglist-badge-2x2 { position: absolute; bottom: -2px; right: -2px; background: #ffeaef; color: #ff6b8b; font-size: 6px; padding: 1px 3px; border-radius: 4px; border: 1px solid #fff; font-weight: 800; }
+.w-msglist-dot-2x2 { position: absolute; bottom: -2px; right: -2px; background: #ffeaef; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #fff; display: flex; justify-content: center; align-items: center; }
+.w-msglist-dot-2x2 div { width: 3px; height: 3px; background: #ff6b8b; border-radius: 50%; }
+.w-msglist-content-2x2 { flex: 1; white-space: nowrap; overflow: hidden; }
+.w-msglist-name-2x2 { font-size: 10px; font-weight: 800; color: #111; margin-bottom: 2px; text-overflow: ellipsis; overflow: hidden; }
+.w-msglist-desc-2x2 { font-size: 8px; color: #999; text-overflow: ellipsis; overflow: hidden; }
+.w-msglist-divider-2x2 { height: 1px; background: #f5f5f5; width: 100%; margin: 2px 0; }
+
+/* 4. [4x4] Ins 桌面相册 */
+.w-album { 
+    background-color: #fff; border-radius: 28px; width: 100%; height: auto; aspect-ratio: 1 / 1; 
+    padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+}
+.w-album-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0;}
+.w-album-btn { width: 20px; height: 20px; border-radius: 50%; background: #f8f8fa; display: flex; justify-content: center; align-items: center; border: 1px solid #f0f0f0; }
+.w-album-actions { display: flex; gap: 6px; }
+.w-album-btn-text { background: #f8f8fa; border-radius: 10px; padding: 3px 8px; font-size: 9px; color: #999; font-weight: 600; border: 1px solid #f0f0f0; }
+.w-album-title-area { margin-bottom: 12px; flex-shrink: 0;}
+.w-album-title { font-size: 14px; font-weight: 800; color: #111; margin-bottom: 2px; }
+.w-album-count { display: flex; align-items: center; gap: 4px; color: #bbb; font-size: 9px; font-weight: 600; }
+.w-album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; flex: 1; }
+.w-album-img { background-color: #f2f2f7; border-radius: 8px; border: 1px solid #f0f0f0; aspect-ratio: 1/1; }
+.w-album-add { background-color: #fafafa; border-radius: 8px; display: flex; justify-content: center; align-items: center; border: 1px dashed #ddd; aspect-ratio: 1/1; }
+.w-album-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; flex-shrink: 0;}
+.w-album-tabs { background: #f8f8fa; border-radius: 12px; padding: 2px; display: flex; gap: 2px; border: 1px solid #f0f0f0; }
+.w-album-tab { padding: 2px 8px; font-size: 9px; color: #bbb; font-weight: 600; }
+.w-album-tab.active { background: #fff; font-weight: 800; color: #555; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+
+/* 5. [4x2] 新版：Ins 韩系记录 (长方形) */
+.w-record-4x2 { 
+    background-color: #fff; border-radius: 28px; width: 100%; height: 100%; 
+    padding: 16px 20px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+}
+.w-rec-header-4x2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.w-rec-back-4x2 { display: flex; align-items: center; }
+.w-rec-title-4x2 { font-size: 12px; font-weight: 800; color: #111; flex: 1; text-align: center; }
+.w-rec-body-4x2 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.w-rec-av-4x2 { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #f0f0f0; }
+.w-rec-info-4x2 { display: flex; flex-direction: column; gap: 4px; }
+.w-rec-name-4x2 { font-size: 11px; font-weight: 800; color: #111; }
+.w-rec-quote-4x2 { font-size: 12px; font-weight: 800; color: #333; }
+.w-rec-meta-4x2 { display: flex; align-items: center; gap: 4px; color: #aaa; font-size: 9px; margin-bottom: 12px; }
+.w-rec-divider-4x2 { height: 1px; background: #f5f5f5; width: 100%; margin-bottom: 12px; }
+.w-rec-footer-4x2 { display: flex; justify-content: space-around; align-items: center; margin-top: auto; }
+.w-rec-action-4x2 { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #888; font-weight: 600; }
